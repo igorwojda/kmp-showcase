@@ -19,7 +19,7 @@ coroutinesVersion = "1.11.0"
 ktorVersion = "3.6.2"
 
 # Allows you to use AndroidX/Kotlin ViewModels with SwiftUI
-kmpObservableViewModel = "1.1.0"
+kmpObservableViewModel = "1.1.1"
 
 flowmvi = "3.3.0-alpha03"
 
