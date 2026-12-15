@@ -124,7 +124,8 @@ jobs:
           restore-keys: ${{ steps.keys.outputs.xcode-prefix }}
 
       # Simulator build: no signing needed. ARCHS=arm64 builds only the iosSimulatorArm64 slice of the Kotlin framework.
-      # A fixed DerivedData folder keeps the cached Swift packages and compilation cache paths stable.
+      # A fixed DerivedData folder keeps the cached Swift packages and compilation cache paths stable;
+      # the restored packages are used as pinned in Package.resolved, without asking their remotes for updates.
       - name: Build App
         run: >
           xcodebuild build
@@ -133,6 +134,8 @@ jobs:
           -configuration Debug
           -destination 'generic/platform=iOS Simulator'
           -derivedDataPath DerivedData
+          -skipPackageUpdates
+          -onlyUsePackageVersionsFromResolvedFile
           ARCHS=arm64
           CODE_SIGNING_ALLOWED=NO
           COMPILATION_CACHE_ENABLE_CACHING=YES
